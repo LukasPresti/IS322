@@ -1,0 +1,167 @@
+:root {
+    --bg-color: #121212;
+    --calc-bg: #1e1e1e;
+    --text-main: #ffffff;
+    --text-sec: #a0a0a0;
+    --btn-bg: #2d2d2d;
+    --btn-hover: #3d3d3d;
+    --btn-active: #4d4d4d;
+    --accent-color: #ff9f0a; /* iPhone calculator orange */
+    --accent-hover: #ffb340;
+    --fn-color: #a5a5a5; /* Light grey for functions usually */
+    --fn-text: #000000;
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-main);
+}
+
+.calculator-container {
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 380px;
+    background-color: var(--calc-bg);
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    overflow: hidden;
+    padding: 20px;
+}
+
+.display {
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 20px;
+    word-break: break-all;
+    word-wrap: break-word;
+}
+
+.previous-operand {
+    color: var(--text-sec);
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    min-height: 1.5rem;
+}
+
+.current-operand {
+    color: var(--text-main);
+    font-size: 3.5rem;
+    font-weight: 300;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 10px;
+}
+
+.btn {
+    appearance: none;
+    border: none;
+    outline: none;
+    background-color: var(--btn-bg);
+    color: var(--text-main);
+    font-size: 1.5rem;
+    font-weight: 400;
+    border-radius: 50%;
+    cursor: pointer;
+    height: 70px;
+    width: 70px; /* Force circle on desktop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+    filter: brightness(1.1);
+}
+
+.btn:active {
+    background-color: var(--btn-active);
+    transform: scale(0.95);
+}
+
+/* Function buttons (AC, DEL, %) */
+.btn.fn {
+    background-color: var(--fn-color);
+    color: var(--fn-text);
+    font-weight: 600;
+}
+
+/* Operation buttons (/, *, -, +, =) */
+.btn.op {
+    background-color: var(--accent-color);
+    color: #fff;
+    font-size: 1.8rem;
+}
+
+.btn.op:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Specific button styles */
+.btn.zero {
+    grid-column: span 2;
+    width: 100%;
+    border-radius: 35px; /* Pill shape */
+    justify-content: flex-start;
+    padding-left: 28px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 450px) {
+    .calculator {
+        height: 100vh;
+        max-width: 100%;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 40px;
+    }
+    
+    .display {
+        flex-grow: 1;
+        justify-content: flex-end;
+        padding-bottom: 40px;
+    }
+    
+    .buttons {
+        gap: 10px;
+    }
+    
+    .btn {
+        width: auto;
+        height: 80px; /* Taller touch targets */
+        border-radius: 40px;
+    }
+    
+    .btn.zero {
+        padding-left: 32px;
+    }
+}
